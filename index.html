@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        color: #333;
+    }
+
+    .container {
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        max-width: 90%;
+        width: 350px;
+    }
+
+    h1 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 12px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .yes {
+        background-color: #ff4d6d;
+        color: white;
+    }
+
+    .yes:hover {
+        background-color: #ff1e4d;
+    }
+
+    .no {
+        background-color: #ccc;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+    }
+
+    @media (max-width: 400px) {
+        h1 {
+            font-size: 20px;
+        }
+        p {
+            font-size: 14px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+    <h1>Hey 😊</h1>
+    <p>
+        From the moment we started talking,  
+        everything felt a little more special... 💫  
+        <br><br>
+        I really like you ❤️  
+        <br><br>
+        Will you be with me?
+    </p>
+
+    <button class="yes" onclick="sayYes()">Yes 💖</button>
+    <button class="no" onmouseover="moveButton(this)">No 😢</button>
+
+    <p id="response" class="hidden"></p>
+</div>
+
+<script>
+function sayYes() {
+    document.getElementById("response").innerHTML = "You just made me the happiest person ever! 💖🎉";
+    document.getElementById("response").classList.remove("hidden");
+    startConfetti();
+}
+
+function moveButton(btn) {
+    let x = Math.random() * (window.innerWidth - btn.clientWidth);
+    let y = Math.random() * (window.innerHeight - btn.clientHeight);
+    btn.style.position = "absolute";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+// Simple confetti
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+
+function startConfetti() {
+    for (let i = 0; i < 150; i++) {
+        confetti.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 6 + 2,
+            d: Math.random() * 10,
+            color: "hsl(" + Math.random() * 360 + ", 100%, 50%)",
+            tilt: Math.random() * 10 - 10
+        });
+    }
+    animateConfetti();
+}
+
+function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confetti.forEach((c, i) => {
+        ctx.beginPath();
+        ctx.fillStyle = c.color;
+        ctx.fillRect(c.x, c.y, c.r, c.r);
+    });
+    updateConfetti();
+    requestAnimationFrame(animateConfetti);
+}
+
+function updateConfetti() {
+    confetti.forEach((c) => {
+        c.y += Math.cos(c.d) + 2;
+        c.x += Math.sin(c.d);
+
+        if (c.y > canvas.height) {
+            c.y = -10;
+            c.x = Math.random() * canvas.width;
+        }
+    });
+}
+</script>
+
+</body>
+</html>
